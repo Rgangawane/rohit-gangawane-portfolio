@@ -1,0 +1,494 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--color-text-primary)}
+.kb-wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:0;min-height:600px}
+.sidebar{border-right:0.5px solid var(--color-border-tertiary);padding:1rem 0;position:sticky;top:0;height:fit-content;max-height:90vh;overflow-y:auto}
+.sidebar-title{font-size:11px;font-weight:500;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:0.06em;padding:0 1rem 0.5rem}
+.nav-item{display:block;padding:6px 1rem;font-size:13px;color:var(--color-text-secondary);cursor:pointer;border-left:2px solid transparent;transition:all 0.15s}
+.nav-item:hover,.nav-item.active{color:var(--color-text-primary);border-left-color:#1D9E75;background:var(--color-background-secondary)}
+.nav-group{margin-top:1rem}
+.main{padding:1.5rem 2rem}
+.hero{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:1.5rem;margin-bottom:2rem;border:0.5px solid var(--color-border-tertiary)}
+.hero-label{font-size:11px;font-weight:500;color:#1D9E75;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px}
+.hero h1{font-size:20px;font-weight:500;margin-bottom:8px}
+.hero p{font-size:13px;color:var(--color-text-secondary);line-height:1.6}
+.meta{display:flex;gap:12px;margin-top:12px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:3px 8px;border-radius:4px;font-weight:500}
+.badge-teal{background:#E1F5EE;color:#0F6E56}
+.badge-blue{background:#E6F1FB;color:#185FA5}
+.badge-amber{background:#FAEEDA;color:#854F0B}
+.section{margin-bottom:2.5rem;scroll-margin-top:1rem}
+h2{font-size:17px;font-weight:500;margin-bottom:1rem;padding-bottom:8px;border-bottom:0.5px solid var(--color-border-tertiary)}
+h3{font-size:14px;font-weight:500;margin-bottom:0.75rem;color:var(--color-text-primary)}
+p{font-size:14px;line-height:1.7;color:var(--color-text-secondary);margin-bottom:0.75rem}
+.kb-table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:1rem}
+.kb-table th{text-align:left;padding:8px 12px;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:0.05em;color:var(--color-text-tertiary);border-bottom:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary)}
+.kb-table td{padding:8px 12px;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-secondary);vertical-align:top}
+.kb-table tr:last-child td{border-bottom:none}
+.kb-table tr:hover td{background:var(--color-background-secondary)}
+.flow-steps{counter-reset:step;margin-bottom:1rem}
+.flow-step{display:flex;gap:12px;align-items:flex-start;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.flow-step:last-child{border-bottom:none}
+.step-num{width:24px;height:24px;border-radius:50%;background:#E1F5EE;color:#0F6E56;font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.step-text{font-size:13px;color:var(--color-text-secondary);line-height:1.6;padding-top:3px}
+.status-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-bottom:1rem}
+.status-item{padding:8px 10px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);font-size:12px}
+.status-label{font-weight:500;margin-bottom:2px}
+.s-created .status-label{color:#185FA5}
+.s-pending .status-label{color:#854F0B}
+.s-processing .status-label{color:#1D9E75}
+.s-paid .status-label{color:#3B6D11}
+.s-failed .status-label{color:#A32D2D}
+.s-review .status-label{color:#854F0B}
+.s-refund .status-label{color:#533F4B}
+.status-desc{color:var(--color-text-tertiary);font-size:11px}
+.fx-box{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:1rem;margin-bottom:1rem;border:0.5px solid var(--color-border-tertiary)}
+.fx-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;font-size:13px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.fx-row:last-child{border-bottom:none;font-weight:500;color:var(--color-text-primary)}
+.fx-label{color:var(--color-text-secondary)}
+.fx-val{font-weight:500;color:var(--color-text-primary)}
+.fx-row.total .fx-val{color:#1D9E75}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.info-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:1rem;border:0.5px solid var(--color-border-tertiary)}
+.info-card h3{font-size:13px;margin-bottom:8px}
+.info-card ul{list-style:none;padding:0}
+.info-card li{font-size:12px;color:var(--color-text-secondary);padding:3px 0;display:flex;align-items:flex-start;gap:6px}
+.info-card li::before{content:"";width:4px;height:4px;border-radius:50%;background:#1D9E75;flex-shrink:0;margin-top:6px}
+.search-bar{display:flex;align-items:center;gap:8px;margin-bottom:1.5rem}
+.search-bar input{flex:1;padding:7px 12px;font-size:13px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary)}
+.search-bar input::placeholder{color:var(--color-text-tertiary)}
+.tag{display:inline-block;font-size:11px;padding:2px 7px;border-radius:4px;margin:2px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);color:var(--color-text-secondary)}
+.error-tag{background:#FCEBEB;border-color:#F09595;color:#A32D2D}
+.callout{border-left:3px solid #1D9E75;padding:10px 14px;background:#E1F5EE;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;margin-bottom:1rem}
+.callout p{color:#0F6E56;font-size:13px;margin:0}
+.api-pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:3px 8px;border-radius:4px;background:#E6F1FB;color:#185FA5;font-weight:500;font-family:var(--font-mono)}
+.hidden{display:none!important}
+</style>
+
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden">Cross-Border Payment System — Knowledge Base Article</h2>
+
+<div class="kb-wrap">
+<nav class="sidebar">
+  <div class="sidebar-title">Contents</div>
+  <div class="nav-group">
+    <a class="nav-item active" onclick="show('overview')">Overview</a>
+    <a class="nav-item" onclick="show('participants')">Key participants</a>
+    <a class="nav-item" onclick="show('flow')">Transaction flow</a>
+    <a class="nav-item" onclick="show('lifecycle')">Transaction lifecycle</a>
+    <a class="nav-item" onclick="show('compliance')">Compliance checks</a>
+    <a class="nav-item" onclick="show('maker')">Maker-checker flow</a>
+    <a class="nav-item" onclick="show('bulk')">Bulk upload</a>
+    <a class="nav-item" onclick="show('statuses')">Transaction statuses</a>
+    <a class="nav-item" onclick="show('api')">API integration</a>
+    <a class="nav-item" onclick="show('security')">Security</a>
+    <a class="nav-item" onclick="show('errors')">Errors & troubleshooting</a>
+    <a class="nav-item" onclick="show('reports')">Reports & MIS</a>
+    <a class="nav-item" onclick="show('faq')">FAQ</a>
+  </div>
+</nav>
+
+<main class="main" id="main">
+  <div class="search-bar">
+    <i class="ti ti-search" style="font-size:16px;color:var(--color-text-tertiary)" aria-hidden="true"></i>
+    <input type="text" id="srch" placeholder="Search this article…" oninput="filterSections(this.value)">
+  </div>
+
+  <div id="s-overview" class="section">
+    <div class="hero">
+      <div class="hero-label">Knowledge Base · Cross-Border Payments</div>
+      <h1>Cross-Border Payment System</h1>
+      <p>Explains how international money transfers work — covering participants, transaction lifecycle, compliance, API integration, operational queues, and common error handling. Applicable to DigiRemit, RemitMoney, corporate remittance portals, and similar platforms.</p>
+      <div class="meta">
+        <span class="badge badge-teal"><i class="ti ti-users" aria-hidden="true"></i>Operations</span>
+        <span class="badge badge-teal"><i class="ti ti-headset" aria-hidden="true"></i>Support</span>
+        <span class="badge badge-blue"><i class="ti ti-code" aria-hidden="true"></i>Technical</span>
+        <span class="badge badge-blue"><i class="ti ti-building-bank" aria-hidden="true"></i>Implementation</span>
+        <span class="badge badge-amber"><i class="ti ti-shield-check" aria-hidden="true"></i>Compliance</span>
+      </div>
+    </div>
+
+    <h2>What is a cross-border payment?</h2>
+    <p>A cross-border payment is a financial transaction where the sender and receiver are in different countries. The platform converts funds between currencies using a live exchange rate and credits the beneficiary's account via a payout partner or bank.</p>
+    <div class="callout"><p><strong>Example:</strong> A customer sends USD 1,000 from the USA. The system applies an exchange rate (e.g. 1 USD = INR 83.00), deducts charges, and credits INR 82,500 to the beneficiary's Indian bank account.</p></div>
+
+    <h3>Common use cases</h3>
+    <table class="kb-table">
+      <thead><tr><th>Use case</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td>Personal remittance</td><td>Individuals sending money to family members abroad</td></tr>
+        <tr><td>Education payment</td><td>Paying overseas university or student fees</td></tr>
+        <tr><td>Medical payment</td><td>Paying medical expenses in another country</td></tr>
+        <tr><td>Business payment</td><td>Corporate payments to vendors, suppliers, or employees</td></tr>
+        <tr><td>Trade payment</td><td>Import/export-related settlement</td></tr>
+        <tr><td>NRI remittance</td><td>Non-resident Indians sending money to India</td></tr>
+        <tr><td>Bulk upload payment</td><td>Corporates uploading multiple transactions in one file</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div id="s-participants" class="section hidden">
+    <h2>Key participants</h2>
+    <p>A cross-border payment involves a network of parties whose roles must be understood for accurate documentation and support.</p>
+    <table class="kb-table">
+      <thead><tr><th>Participant</th><th>Role</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Sender / Remitter</strong></td><td>Person or entity initiating the transaction</td></tr>
+        <tr><td><strong>Beneficiary</strong></td><td>Person or entity receiving the funds</td></tr>
+        <tr><td><strong>Sending partner</strong></td><td>Bank, exchange house, or fintech collecting funds</td></tr>
+        <tr><td><strong>Receiving partner</strong></td><td>Bank or payout partner crediting the beneficiary</td></tr>
+        <tr><td><strong>Compliance team</strong></td><td>Reviews transactions for AML, sanctions, and regulatory checks</td></tr>
+        <tr><td><strong>Operations team</strong></td><td>Monitors, processes, rejects, or reprocesses transactions</td></tr>
+        <tr><td><strong>FX provider</strong></td><td>Provides exchange rate for currency conversion</td></tr>
+        <tr><td><strong>Payment gateway</strong></td><td>Collects money from the sender</td></tr>
+        <tr><td><strong>Settlement bank</strong></td><td>Handles actual fund settlement between institutions</td></tr>
+        <tr><td><strong>Regulator</strong></td><td>Defines rules for international payments, reporting, and compliance</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div id="s-flow" class="section hidden">
+    <h2>High-level transaction flow</h2>
+    <p>A typical cross-border payment moves through 13 stages from login to MIS reporting.</p>
+    <div class="flow-steps">
+      <div class="flow-step"><div class="step-num">1</div><div class="step-text">Customer logs in to the remittance portal or mobile app</div></div>
+      <div class="flow-step"><div class="step-num">2</div><div class="step-text">Customer selects source country, destination country, and currency</div></div>
+      <div class="flow-step"><div class="step-num">3</div><div class="step-text">Customer enters beneficiary details</div></div>
+      <div class="flow-step"><div class="step-num">4</div><div class="step-text">System validates customer KYC and beneficiary information</div></div>
+      <div class="flow-step"><div class="step-num">5</div><div class="step-text">Customer enters the transaction amount</div></div>
+      <div class="flow-step"><div class="step-num">6</div><div class="step-text">System calculates exchange rate, charges, tax, and payout amount</div></div>
+      <div class="flow-step"><div class="step-num">7</div><div class="step-text">Customer confirms the transaction</div></div>
+      <div class="flow-step"><div class="step-num">8</div><div class="step-text">System performs compliance checks (AML, sanctions, limits)</div></div>
+      <div class="flow-step"><div class="step-num">9</div><div class="step-text">Payment is collected from the customer</div></div>
+      <div class="flow-step"><div class="step-num">10</div><div class="step-text">Transaction is sent to the bank or payout partner</div></div>
+      <div class="flow-step"><div class="step-num">11</div><div class="step-text">Beneficiary bank account is credited</div></div>
+      <div class="flow-step"><div class="step-num">12</div><div class="step-text">Customer receives transaction status notification (SMS / email / app)</div></div>
+      <div class="flow-step"><div class="step-num">13</div><div class="step-text">MIS and regulatory reports are generated</div></div>
+    </div>
+  </div>
+
+  <div id="s-lifecycle" class="section hidden">
+    <h2>Transaction lifecycle</h2>
+
+    <h3>Customer registration</h3>
+    <p>Before initiating a transaction, the customer must register and provide identity, address, and KYC document details. Verification is done via OTP, email, or document-based checks.</p>
+
+    <h3>KYC verification</h3>
+    <p>KYC (Know Your Customer) is mandatory. It ensures the customer is genuine and eligible to perform international transactions. Incomplete KYC restricts transaction initiation.</p>
+    <div class="two-col">
+      <div class="info-card">
+        <h3>KYC checks include</h3>
+        <ul>
+          <li>Identity verification</li>
+          <li>Address verification</li>
+          <li>Document validation</li>
+          <li>Customer risk categorisation</li>
+          <li>Duplicate customer check</li>
+          <li>PEP screening</li>
+          <li>Sanctions screening</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>Beneficiary details required</h3>
+        <ul>
+          <li>Full name</li>
+          <li>Bank account number</li>
+          <li>Bank name &amp; branch</li>
+          <li>IFSC / SWIFT / routing number</li>
+          <li>Country &amp; address</li>
+          <li>Relationship with sender</li>
+          <li>Purpose of remittance</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>FX rate calculation example</h3>
+    <div class="fx-box">
+      <div class="fx-row"><span class="fx-label">Send currency</span><span class="fx-val">USD</span></div>
+      <div class="fx-row"><span class="fx-label">Destination currency</span><span class="fx-val">INR</span></div>
+      <div class="fx-row"><span class="fx-label">Send amount</span><span class="fx-val">USD 1,000</span></div>
+      <div class="fx-row"><span class="fx-label">Exchange rate</span><span class="fx-val">1 USD = INR 83.00</span></div>
+      <div class="fx-row"><span class="fx-label">Gross INR amount</span><span class="fx-val">INR 83,000</span></div>
+      <div class="fx-row"><span class="fx-label">Charges</span><span class="fx-val">INR 500</span></div>
+      <div class="fx-row total"><span class="fx-label">Final payout</span><span class="fx-val">INR 82,500</span></div>
+    </div>
+    <p style="font-size:12px;color:var(--color-text-tertiary)">Rate types: real-time, locked, indicative, partner-provided, or admin-configured. Rates may be valid only for a limited window.</p>
+  </div>
+
+  <div id="s-compliance" class="section hidden">
+    <h2>Compliance checks</h2>
+    <p>Before processing, every transaction goes through a mandatory set of automated compliance checks. Failures route the transaction to a manual review queue.</p>
+    <table class="kb-table">
+      <thead><tr><th>Check</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>AML check</td><td>Detect money laundering risk</td></tr>
+        <tr><td>Sanctions screening</td><td>Check sender and beneficiary against restricted lists</td></tr>
+        <tr><td>PEP screening</td><td>Identify politically exposed persons</td></tr>
+        <tr><td>Velocity check</td><td>Monitor transaction frequency</td></tr>
+        <tr><td>Limit check</td><td>Validate daily, monthly, or yearly transaction limits</td></tr>
+        <tr><td>Purpose code validation</td><td>Ensure the payment purpose is allowed</td></tr>
+        <tr><td>Country restriction check</td><td>Block restricted source or destination countries</td></tr>
+        <tr><td>Duplicate transaction check</td><td>Avoid repeated or suspicious transactions</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div id="s-maker" class="section hidden">
+    <h2>Maker-checker flow</h2>
+    <p>The maker-checker process is used in admin portals, corporate portals, and bulk upload workflows to reduce errors and support regulatory control.</p>
+    <div class="two-col">
+      <div class="info-card">
+        <h3><i class="ti ti-edit" style="font-size:14px;vertical-align:-1px;margin-right:4px" aria-hidden="true"></i>Maker actions</h3>
+        <ul>
+          <li>Upload transaction file</li>
+          <li>Create or edit transaction</li>
+          <li>Submit transaction for approval</li>
+          <li>Correct failed records</li>
+          <li>Re-upload corrected file</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3><i class="ti ti-check" style="font-size:14px;vertical-align:-1px;margin-right:4px" aria-hidden="true"></i>Checker actions</h3>
+        <ul>
+          <li>Review transaction details</li>
+          <li>Approve or reject transaction</li>
+          <li>Send back for correction</li>
+          <li>Confirm file-level or record-level processing</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="s-bulk" class="section hidden">
+    <h2>Bulk upload processing</h2>
+    <p>Corporate users may upload files containing multiple payment records. The system validates the file and processes records based on the configured upload type.</p>
+    <table class="kb-table" style="margin-bottom:1rem">
+      <thead><tr><th>Upload type</th><th>Behaviour</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Process full file</strong></td><td>If any record fails validation, the entire file is rejected</td></tr>
+        <tr><td><strong>Process partial file</strong></td><td>Valid records are accepted; invalid records are rejected separately</td></tr>
+      </tbody>
+    </table>
+    <h3>Bulk upload flow</h3>
+    <div class="flow-steps">
+      <div class="flow-step"><div class="step-num">1</div><div class="step-text">Maker uploads the transaction file</div></div>
+      <div class="flow-step"><div class="step-num">2</div><div class="step-text">System validates file format</div></div>
+      <div class="flow-step"><div class="step-num">3</div><div class="step-text">System validates each transaction record</div></div>
+      <div class="flow-step"><div class="step-num">4</div><div class="step-text">System generates success and error status per record</div></div>
+      <div class="flow-step"><div class="step-num">5</div><div class="step-text">Maker downloads the error file for failed records</div></div>
+      <div class="flow-step"><div class="step-num">6</div><div class="step-text">Maker corrects and re-uploads failed records</div></div>
+      <div class="flow-step"><div class="step-num">7</div><div class="step-text">Checker reviews and approves all transactions</div></div>
+      <div class="flow-step"><div class="step-num">8</div><div class="step-text">Approved transactions move to processing</div></div>
+    </div>
+  </div>
+
+  <div id="s-statuses" class="section hidden">
+    <h2>Transaction statuses</h2>
+    <p>A transaction moves through multiple statuses across its lifecycle. Use these definitions when communicating status to customers or in reports.</p>
+    <div class="status-grid">
+      <div class="status-item s-created"><div class="status-label">Created</div><div class="status-desc">Initiated but not submitted</div></div>
+      <div class="status-item s-pending"><div class="status-label">Pending KYC</div><div class="status-desc">KYC incomplete or under review</div></div>
+      <div class="status-item s-pending"><div class="status-label">Pending Payment</div><div class="status-desc">Customer has not completed payment</div></div>
+      <div class="status-item s-processing"><div class="status-label">Payment Received</div><div class="status-desc">Funding received successfully</div></div>
+      <div class="status-item s-review"><div class="status-label">Under Compliance Review</div><div class="status-desc">Manual or automated check in progress</div></div>
+      <div class="status-item s-failed"><div class="status-label">Rejected</div><div class="status-desc">Rejected by validation, compliance, or business rule</div></div>
+      <div class="status-item s-processing"><div class="status-label">Processing</div><div class="status-desc">Sent for payout processing</div></div>
+      <div class="status-item s-processing"><div class="status-label">Sent to Bank</div><div class="status-desc">Forwarded to bank or payout partner</div></div>
+      <div class="status-item s-paid"><div class="status-label">Paid</div><div class="status-desc">Beneficiary account credited</div></div>
+      <div class="status-item s-failed"><div class="status-label">Failed</div><div class="status-desc">Failed at bank, payout, or validation stage</div></div>
+      <div class="status-item s-processing"><div class="status-label">Reprocessed</div><div class="status-desc">Corrected and resubmitted</div></div>
+      <div class="status-item s-refund"><div class="status-label">Refunded</div><div class="status-desc">Amount returned to sender</div></div>
+      <div class="status-item s-failed"><div class="status-label">Cancelled</div><div class="status-desc">Cancelled before completion</div></div>
+    </div>
+  </div>
+
+  <div id="s-api" class="section hidden">
+    <h2>API integration</h2>
+    <p>Modern cross-border platforms use APIs to connect banks, compliance tools, FX providers, and internal systems. All API communication uses HTTPS with bearer token authentication.</p>
+    <table class="kb-table" style="margin-bottom:1.5rem">
+      <thead><tr><th>API</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><span class="api-pill">Login API</span></td><td>Authenticates user or partner system, returns access token</td></tr>
+        <tr><td><span class="api-pill">Customer API</span></td><td>Creates or updates customer details</td></tr>
+        <tr><td><span class="api-pill">KYC API</span></td><td>Submits and verifies KYC information</td></tr>
+        <tr><td><span class="api-pill">Beneficiary API</span></td><td>Creates or validates beneficiary details</td></tr>
+        <tr><td><span class="api-pill">Rate API</span></td><td>Fetches current exchange rate</td></tr>
+        <tr><td><span class="api-pill">Transaction API</span></td><td>Creates and submits transaction</td></tr>
+        <tr><td><span class="api-pill">Payment API</span></td><td>Confirms payment collection</td></tr>
+        <tr><td><span class="api-pill">Status API</span></td><td>Tracks transaction status</td></tr>
+        <tr><td><span class="api-pill">Callback API</span></td><td>Receives status updates from partner or bank</td></tr>
+        <tr><td><span class="api-pill">Report API</span></td><td>Generates transaction or MIS reports</td></tr>
+      </tbody>
+    </table>
+    <h3>Standard API request flow</h3>
+    <div class="flow-steps">
+      <div class="flow-step"><div class="step-num">1</div><div class="step-text">Partner authenticates using Login API → receives access token</div></div>
+      <div class="flow-step"><div class="step-num">2</div><div class="step-text">Partner creates or validates customer</div></div>
+      <div class="flow-step"><div class="step-num">3</div><div class="step-text">Partner creates beneficiary</div></div>
+      <div class="flow-step"><div class="step-num">4</div><div class="step-text">Partner fetches exchange rate</div></div>
+      <div class="flow-step"><div class="step-num">5</div><div class="step-text">Partner initiates and confirms transaction</div></div>
+      <div class="flow-step"><div class="step-num">6</div><div class="step-text">System runs compliance checks and forwards to payout partner</div></div>
+      <div class="flow-step"><div class="step-num">7</div><div class="step-text">Partner receives status via callback or Status API</div></div>
+    </div>
+  </div>
+
+  <div id="s-security" class="section hidden">
+    <h2>Security &amp; encryption</h2>
+    <p>Cross-border payment systems handle sensitive financial and personal data. All integrations must adhere to the following security standards.</p>
+    <div class="two-col">
+      <div class="info-card">
+        <h3>Transport &amp; auth</h3>
+        <ul>
+          <li>HTTPS for all communication</li>
+          <li>Bearer token authentication</li>
+          <li>API key authentication</li>
+          <li>IP whitelisting</li>
+          <li>Session timeout enforcement</li>
+          <li>Role-based access control</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>Payload encryption</h3>
+        <ul>
+          <li>AES encryption for request/response body</li>
+          <li>RSA encryption for AES key exchange</li>
+          <li>Audit logs for all actions</li>
+          <li>Maker-checker approval layer</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout"><p>In some systems, the request payload is encrypted with AES, and the AES key is itself encrypted using RSA public-key encryption before transmission.</p></div>
+  </div>
+
+  <div id="s-errors" class="section hidden">
+    <h2>Errors &amp; troubleshooting</h2>
+    <h3>Error categories</h3>
+    <div style="margin-bottom:1rem;display:flex;flex-wrap:wrap;gap:4px">
+      <span class="tag error-tag">Validation</span>
+      <span class="tag error-tag">KYC</span>
+      <span class="tag error-tag">Limit</span>
+      <span class="tag error-tag">Compliance</span>
+      <span class="tag error-tag">Payment</span>
+      <span class="tag error-tag">Bank</span>
+      <span class="tag error-tag">API</span>
+      <span class="tag error-tag">File upload</span>
+    </div>
+    <h3>Common error messages</h3>
+    <table class="kb-table" style="margin-bottom:1.5rem">
+      <thead><tr><th>Error message</th><th>Possible reason</th><th>Suggested action</th></tr></thead>
+      <tbody>
+        <tr><td>Invalid beneficiary account number</td><td>Account number format is incorrect</td><td>Verify and update beneficiary details</td></tr>
+        <tr><td>IFSC code is invalid</td><td>IFSC does not match bank master</td><td>Enter valid IFSC code</td></tr>
+        <tr><td>KYC is pending</td><td>Customer verification is incomplete</td><td>Complete KYC before transaction</td></tr>
+        <tr><td>Transaction limit exceeded</td><td>Amount exceeds configured limit</td><td>Reduce amount or contact support</td></tr>
+        <tr><td>Duplicate transaction found</td><td>Same transaction submitted earlier</td><td>Check previous transaction status</td></tr>
+        <tr><td>File format invalid</td><td>Uploaded file does not match template</td><td>Use correct bank-provided file format</td></tr>
+        <tr><td>Token expired</td><td>API session token is no longer valid</td><td>Generate a new token</td></tr>
+        <tr><td>Transaction under review</td><td>Compliance check is pending</td><td>Wait for operations review</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Support team troubleshooting checklist</h3>
+    <table class="kb-table">
+      <thead><tr><th>Checkpoint</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td>Transaction reference number</td><td>Confirm the correct transaction is being reviewed</td></tr>
+        <tr><td>Customer KYC status</td><td>Check if KYC is approved</td></tr>
+        <tr><td>Payment status</td><td>Confirm whether customer payment was received</td></tr>
+        <tr><td>Beneficiary details</td><td>Validate bank account and IFSC/SWIFT details</td></tr>
+        <tr><td>Compliance status</td><td>Check if transaction is under review</td></tr>
+        <tr><td>Bank response</td><td>Verify whether payout partner accepted or rejected</td></tr>
+        <tr><td>Error message</td><td>Review system-generated error code</td></tr>
+        <tr><td>Refund status</td><td>Check if refund is initiated or completed</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div id="s-reports" class="section hidden">
+    <h2>Reports &amp; MIS</h2>
+    <p>The platform generates reports for business, operations, compliance, and regulatory needs. Report availability may vary by platform configuration.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:1rem">
+      <span class="tag">Daily transaction report</span>
+      <span class="tag">Successful transactions</span>
+      <span class="tag">Failed transactions</span>
+      <span class="tag">Pending transactions</span>
+      <span class="tag">Refund report</span>
+      <span class="tag">Compliance report</span>
+      <span class="tag">Bulk upload report</span>
+      <span class="tag">Bank settlement report</span>
+      <span class="tag">Purpose code report</span>
+      <span class="tag">Customer transaction history</span>
+      <span class="tag">Regulatory report</span>
+    </div>
+    <h3>Operational queues</h3>
+    <table class="kb-table">
+      <thead><tr><th>Queue</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>Processing queue</td><td>Transactions waiting for processing</td></tr>
+        <tr><td>Compliance queue</td><td>Transactions requiring manual compliance review</td></tr>
+        <tr><td>Failed queue</td><td>Failed transactions</td></tr>
+        <tr><td>Reprocessing queue</td><td>Correction and reprocessing of failed transactions</td></tr>
+        <tr><td>Refund queue</td><td>Active refund cases</td></tr>
+        <tr><td>Bulk upload queue</td><td>Uploaded files and record-level status</td></tr>
+        <tr><td>Bank response queue</td><td>Pending or received bank responses</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div id="s-faq" class="section hidden">
+    <h2>Frequently asked questions</h2>
+    <div id="faq-list"></div>
+  </div>
+
+</main>
+</div>
+
+<script>
+const faqs=[
+  {q:"What is a cross-border payment system?",a:"A cross-border payment system allows money to be transferred from one country to another through banks, fintech platforms, payment partners, and settlement systems."},
+  {q:"Why is KYC required?",a:"KYC verifies the customer's identity and prevents fraud, money laundering, and misuse of the payment platform."},
+  {q:"What happens if a compliance check fails?",a:"The transaction may be held for manual review, rejected, or sent back for additional documents."},
+  {q:"What is the difference between full file and partial file processing?",a:"In full file processing, the complete file is rejected if any record fails. In partial file processing, valid records are accepted and invalid records are rejected separately."},
+  {q:"Why does a transaction fail?",a:"Transactions may fail due to invalid beneficiary details, KYC issues, compliance restrictions, payment failure, bank rejection, or API errors."},
+  {q:"What is a transaction reference number?",a:"A unique ID used to track a transaction across the system, support team, operations team, and partner bank."}
+];
+const fl=document.getElementById('faq-list');
+faqs.forEach(f=>{
+  const d=document.createElement('div');
+  d.style.cssText='border-bottom:0.5px solid var(--color-border-tertiary);padding:12px 0';
+  d.innerHTML=`<div style="font-size:14px;font-weight:500;margin-bottom:4px">${f.q}</div><div style="font-size:13px;color:var(--color-text-secondary);line-height:1.6">${f.a}</div>`;
+  fl.appendChild(d);
+});
+
+const sectionMap={
+  'overview':'s-overview','participants':'s-participants','flow':'s-flow',
+  'lifecycle':'s-lifecycle','compliance':'s-compliance','maker':'s-maker',
+  'bulk':'s-bulk','statuses':'s-statuses','api':'s-api','security':'s-security',
+  'errors':'s-errors','reports':'s-reports','faq':'s-faq'
+};
+
+function show(key){
+  Object.values(sectionMap).forEach(id=>{
+    const el=document.getElementById(id);
+    if(el)el.classList.add('hidden');
+  });
+  const target=document.getElementById(sectionMap[key]);
+  if(target)target.classList.remove('hidden');
+  document.querySelectorAll('.nav-item').forEach(n=>{
+    n.classList.toggle('active',n.getAttribute('onclick')===`show('${key}')`);
+  });
+  document.getElementById('srch').value='';
+}
+
+function filterSections(val){
+  if(!val.trim()){show('overview');return;}
+  const q=val.toLowerCase();
+  Object.values(sectionMap).forEach(id=>{
+    const el=document.getElementById(id);
+    if(!el)return;
+    const txt=el.innerText.toLowerCase();
+    el.classList.toggle('hidden',!txt.includes(q));
+  });
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+}
+</script>
